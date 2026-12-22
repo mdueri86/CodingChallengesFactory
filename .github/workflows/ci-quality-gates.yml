@@ -1,0 +1,42 @@
+name: CI & DevSecOps Quality Gates
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  quality-gates:
+    name: Build, Test & Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: "Gate 1: Build (Warnings as Errors)"
+        run: dotnet build --configuration Release --no-restore -p:TreatWarningsAsErrors=true
+
+      - name: "Gate 2: Run xUnit Tests"
+        run: dotnet test --configuration Release --no-build --verbosity normal
+
+      - name: "Gate 3 (DevSecOps): Dependency Vulnerability Scan (SCA)"
+        run: |
+          OUTPUT=$(dotnet list package --vulnerable --include-transitive)
+          echo "$OUTPUT"
+          if echo "$OUTPUT" | grep -qi "has the following vulnerable packages"; then
+            echo "Vulnerable NuGet packages detected!"
+            exit 1
+          fi
+
+      - name: "Gate 4: Smoke Run Console App"
+        run: dotnet run --project src/CodingChallengesApp --configuration Release --no-build

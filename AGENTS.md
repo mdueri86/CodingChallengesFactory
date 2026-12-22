@@ -22,3 +22,6 @@
 
 ## Spec Discipline
 - Specs under `specs/` are the contract. Never modify a spec to make failing code pass—if a spec is ambiguous, stop and ask the engineer.
+
+## Git & GitHub
+- Whenever the engineer asks for any Git or GitHub activity, print the bash commands used to carry out that request.
