@@ -2,9 +2,9 @@ name: CI & DevSecOps Quality Gates
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, QA_Test ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, QA_Test ]
 
 jobs:
   quality-gates:
