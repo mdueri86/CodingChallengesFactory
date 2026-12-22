@@ -5,6 +5,7 @@ on:
     branches: [ main, QA_Test ]
   pull_request:
     branches: [ main, QA_Test ]
+  workflow_dispatch:
 
 jobs:
   quality-gates:
